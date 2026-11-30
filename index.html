@@ -8,8 +8,11 @@
 </head><body class="bg-gray-100 text-neutral-900">
 
     <header class="bg-neutral-900 p-5 text-center">
+        <nav  >
         <h1 class="text-3xl font-bold text-green-600">FloraDesk</h1>
         <p class="text-gray-400">Gestion de votre pépinière</p>
+        </nav>
+        
     </header>
 
     <main class="mx-auto max-w-5xl space-y-5 p-5">
@@ -31,6 +34,25 @@
                 </div>
             </div>
         </section>
+
+        <section class="rounded-lg bg-white p-5">
+            <h2 class="mb-4 text-xl font-semibold text-green-700">Météo</h2>
+
+            <div class="flex flex-col gap-3 md:flex-row md:items-end">
+                <div class="flex flex-col">
+                    <label for="ville" class="text-sm text-gray-500">Ville</label>
+                    <input type="text" id="ville" placeholder="Entrez une ville"
+                        class="rounded border border-gray-400 p-2">
+                </div>
+                <button id="chercherMeteo"
+                    class="rounded bg-green-700 px-4 py-2 text-white hover:bg-neutral-900">
+                    Voir la météo
+                </button>
+            </div>
+
+            <div id="meteo" aria-live="polite" class="mt-4"></div>
+        </section>
+
 
         <section class="rounded-lg bg-white p-5">
             <h2 class="mb-4 text-xl font-semibold text-green-700">Inventaire des plantes</h2>
@@ -70,26 +92,80 @@
         </section>
 
         <section class="rounded-lg bg-white p-5">
-            <h2 class="mb-4 text-xl font-semibold text-green-700">Météo</h2>
+    <h2 class="mb-4 text-xl font-semibold text-green-700">Ajouter une plante</h2>
 
-            <div class="flex flex-col gap-3 md:flex-row md:items-end">
-                <div class="flex flex-col">
-                    <label for="ville" class="text-sm text-gray-500">Ville</label>
-                    <input type="text" id="ville" placeholder="Entrez une ville"
-                        class="rounded border border-gray-400 p-2">
-                </div>
-                <button id="chercherMeteo"
-                    class="rounded bg-green-700 px-4 py-2 text-white hover:bg-neutral-900">
-                    Voir la météo
-                </button>
-            </div>
+    <form id="formPlante" novalidate class="grid grid-cols-1 gap-4 md:grid-cols-2">
 
-            <div id="meteo" aria-live="polite" class="mt-4"></div>
-        </section>
+        <div class="flex flex-col">
+            <label for="nom" class="text-sm text-gray-500">Nom</label>
+            <input type="text" id="nom" name="nom"
+                aria-describedby="erreurNom"
+                class="rounded border border-gray-400 p-2">
+            <p id="erreurNom" class="min-h-5 text-sm text-red-600"></p>
+        </div>
 
+        <div class="flex flex-col">
+            <label for="categorieForm" class="text-sm text-gray-500">Catégorie</label>
+            <select id="categorieForm" name="categorie"
+                aria-describedby="erreurCategorie"
+                class="rounded border border-gray-400 p-2">
+                <option value="">Choisir</option>
+                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                <option value="Aromatique">Aromatique</option>
+                <option value="Arbre fruitier">Arbre fruitier</option>
+                <option value="Succulente">Succulente</option>
+            </select>
+            <p id="erreurCategorie" class="min-h-5 text-sm text-red-600"></p>
+        </div>
+
+        <div class="flex flex-col">
+            <label for="exposition" class="text-sm text-gray-500">Exposition</label>
+            <select id="exposition" name="exposition"
+                aria-describedby="erreurExposition"
+                class="rounded border border-gray-400 p-2">
+                <option value="">Choisir</option>
+                <option value="Soleil">Soleil</option>
+                <option value="Mi-ombre">Mi-ombre</option>
+                <option value="Ombre">Ombre</option>
+            </select>
+            <p id="erreurExposition" class="min-h-5 text-sm text-red-600"></p>
+        </div>
+
+        <div class="flex flex-col">
+            <label for="quantite" class="text-sm text-gray-500">Quantité</label>
+            <input type="text" id="quantite" name="quantite"
+                aria-describedby="erreurQuantite"
+                class="rounded border border-gray-400 p-2">
+            <p id="erreurQuantite" class="min-h-5 text-sm text-red-600"></p>
+        </div>
+
+        <div class="flex flex-col">
+            <label for="prix" class="text-sm text-gray-500">Prix unitaire (DH)</label>
+            <input type="text" id="prix" name="prix"
+                aria-describedby="erreurPrix"
+                class="rounded border border-gray-400 p-2">
+            <p id="erreurPrix" class="min-h-5 text-sm text-red-600"></p>
+        </div>
+
+        <div class="flex flex-col">
+            <label for="image" class="text-sm text-gray-500">URL image (optionnel)</label>
+            <input type="text" id="image" name="image"
+                aria-describedby="erreurImage"
+                class="rounded border border-gray-400 p-2">
+            <p id="erreurImage" class="min-h-5 text-sm text-red-600"></p>
+        </div>
+
+        <div class="md:col-span-2">
+            <button type="submit"
+                class="rounded bg-green-700 px-4 py-2 text-white hover:bg-neutral-900">
+                Enregistrer
+            </button>
+        </div>
+    </form>
+</section>
     </main>
 
-    <footer class="p-4 text-center text-gray-500">
+    <footer class="p-4 text-center text-gray-300 bg-black">
         <p>FloraDesk © 2026</p>
     </footer>
 
