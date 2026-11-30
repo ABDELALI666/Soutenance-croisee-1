@@ -1,1 +1,68 @@
+
 <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk - Gestion de pépinière</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>FloraDesk</h1>
+        <p>Gestion de votre pépinière</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Tableau de bord</h2>
+
+            <div>
+                <p>Nombre de plantes</p>
+                <span id="totalPlantes">0</span>
+            </div>
+
+            <div>
+                <p>Quantité totale</p>
+                <span id="totalQuantite">0</span>
+            </div>
+
+            <div>
+                <p>Valeur totale</p>
+                <span id="valeurTotale">0 DH</span>
+            </div>
+        </section>
+
+        <section>
+            <h2>Inventaire des plantes</h2>
+
+            <input type="text" id="recherche" placeholder="Rechercher une plante">
+
+            <select id="categorie">
+                <option value="">Toutes les catégories</option>
+            </select>
+
+            <select id="tri">
+                <option value="">Trier par</option>
+                <option value="nom">Nom</option>
+                <option value="prix">Prix</option>
+                <option value="quantite">Quantité</option>
+            </select>
+
+            <button id="ajouterPlante">Ajouter une plante</button>
+
+            <div id="listePlantes"></div>
+        </section>
+
+        <section>
+            <h2>Météo</h2>
+            <input type="text" id="ville" placeholder="Entrez une ville">
+            <button id="chercherMeteo">Voir la météo</button>
+            <div id="meteo"></div>
+        </section>
+    </main>
+
+</body>
+</html>
