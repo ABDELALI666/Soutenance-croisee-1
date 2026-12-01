@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FloraDesk</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script type="module" src="main.js"></script>
 </head><body class="bg-gray-100 text-neutral-900">
 
     <header class="sticky top-0 z-50 bg-neutral-900">
     <nav aria-label="Navigation principale"
-        class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 p-4">
+        class="mx-auto flex max-w-full flex-wrap items-center justify-between gap-3 p-4">
 
         <a href="#" class="text-2xl font-bold text-green-600">FloraDesk</a>
 
@@ -20,13 +21,13 @@
         </ul>
 
         <a href="#section-formulaire"
-            class="rounded bg-green-700 px-4 py-2 text-white hover:bg-green-600">
+            class="rounded-xl bg-green-700 px-4 py-2 text-white hover:bg-green-400 hover:text-black">
             Ajouter une plante
         </a>
     </nav>
     </header>
 
-    <main class="mx-auto max-w-5xl space-y-5 p-5">
+    <main class="mx-auto max-w-7xl space-y-5 p-5">
 
         <section id="section-kpis" class="scroll-mt-20 rounded-lg bg-white p-5">
             <h2 class="mb-4 text-xl font-semibold text-green-700">Tableau de bord</h2>
@@ -56,7 +57,7 @@
                         class="rounded border border-gray-400 p-2">
                 </div>
                 <button id="chercherMeteo"
-                    class="rounded bg-green-700 px-4 py-2 text-white hover:bg-neutral-900">
+                    class="rounded-xl bg-green-700 px-4 py-2 text-white hover:bg-neutral-900">
                     Voir la météo
                 </button>
             </div>
@@ -65,13 +66,13 @@
         </section>
 
 
-        <section id="section-inventaire" class="scroll-mt-20 rounded-lg bg-white p-5">
+        <section id="section-inventaire" class="scroll-mt-20 rounded-lg bg-white p-6">
             <h2 class="mb-4 text-xl font-semibold text-green-700">Inventaire des plantes</h2>
 
-            <div class="mb-4 flex flex-col gap-3 md:flex-row">
+            <div class="mb-4 flex flex-col gap-5 md:flex-row">
                 <div class="flex flex-col">
                     <label for="recherche" class="text-sm text-gray-500">Rechercher une plante</label>
-                    <input type="text" id="recherche" placeholder="Ex : Menthe"
+                    <input type="text" id="re cherche" placeholder="Ex : Menthe"
                         class="rounded border border-gray-400 p-2">
                 </div>
 
@@ -91,11 +92,6 @@
                         <option value="quantite">Quantité</option>
                     </select>
                 </div>
-
-                <button id="ajouterPlante"
-                    class="self-end rounded bg-green-700 px-4 py-2 text-white hover:bg-neutral-900">
-                    Ajouter une plante
-                </button>
             </div>
 
             <div id="listePlantes" aria-live="polite"
@@ -168,7 +164,7 @@
 
         <div class="md:col-span-2">
             <button type="submit"
-                class="rounded bg-green-700 px-4 py-2 text-white hover:bg-neutral-900">
+                class="rounded-xl bg-green-700 px-4 py-2 text-white hover:bg-neutral-900">
                 Enregistrer
             </button>
         </div>
