@@ -8,21 +8,31 @@ function afficherPlantes(liste) {
 
         return `
             <article class="rounded-lg border border-gray-400 p-2 shadow transition hover:scale-105 bg-gray-100">
-                <img src="${plante.image}" alt="${plante.name}" class="h-40 w-full rounded-lg object-cover">
-                <h3 class="mt-2 font-semibold">${plante.name}</h3>
-                <p>${plante.category}</p>
-                <p>${plante.price} DH | Stock : ${plante.quantity}</p>                
-                ${badge}
-                <div class="mt-3 flex gap-2">
-                    <button data-action="modifier" data-id="${plante.id}"
-                        class="rounded bg-neutral-900 px-3 py-1 text-sm text-white hover:bg-green-700">
-                        Modifier
-                    </button>
-                    <button data-action="supprimer" data-id="${plante.id}"
-                        class="rounded bg-red-600 px-3 py-1 text-sm text-white hover:bg-red-800">
-                        Supprimer
-                    </button>
+
+                <div class="relative">
+                    <img src="${plante.image}" alt="${plante.name}" class="h-40 w-full rounded-lg object-cover">
+                    <span class="absolute right-1 top-1 rounded-xl bg-sky-300 px-3 py-1 text-xs">
+                        ${plante.category}
+                    </span>
                 </div>
+
+                <div class="mt-2 flex items-center justify-between">
+                    <h3 class="font-bold">${plante.name}</h3>
+                    ${badge}
+                </div>
+
+                <p>${plante.price} DH | Stock : ${plante.quantity}</p>
+
+                <div class="mt-3 flex gap-2">
+    <button data-action="modifier" data-id="${plante.id}"
+        class="flex-1 rounded bg-green-800 px-3 py-1 text-sm text-white hover:bg-green-400 hover:text-black">
+        Modifier
+    </button>
+    <button data-action="supprimer" data-id="${plante.id}"
+        class="flex-1 rounded bg-red-700 px-3 py-1 text-sm text-white hover:bg-red-500 hover:text-black">
+        Supprimer
+    </button>
+</div>
             </article>
         `;
     });
