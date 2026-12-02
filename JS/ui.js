@@ -11,7 +11,8 @@ function afficherPlantes(liste) {
                 <img src="${plante.image}" alt="${plante.name}" class="h-40 w-full rounded-lg object-cover">
                 <h3 class="mt-2 font-semibold">${plante.name}</h3>
                 <p>${plante.category}</p>
-                <p>${plante.price} DH | Stock : ${plante.quantity}</p>                ${badge}
+                <p>${plante.price} DH | Stock : ${plante.quantity}</p>                
+                ${badge}
                 <div class="mt-3 flex gap-2">
                     <button data-action="modifier" data-id="${plante.id}"
                         class="rounded bg-neutral-900 px-3 py-1 text-sm text-white hover:bg-green-700">
