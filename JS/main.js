@@ -1,11 +1,9 @@
 let plants = [];
 let idEnModification = null;
 
-async function init() {
-    plants = await chargerPlantes();
-    console.log(plants);
-    afficherPlantes(plants);
-}
+async function init(){
+    plants = await chargerPlantes()
+    afficherPlantes(plants)}
 init();
 
 const regexNom = /^.{2,50}$/;
@@ -13,10 +11,9 @@ const regexQuantite = /^\d+$/;
 const regexPrix = /^\d+(\.\d{1,2})?$/;
 const regexImage = /^(https?:\/\/\S+)?$/;
 
-function verifier(erreurId, estValide, message) {
+function verifier(erreurId, estValide, message){
     document.getElementById(erreurId).textContent = estValide ? "" : message;
-    return estValide;
-}
+    return estValide }
 
 document.getElementById("formPlante").addEventListener("submit", (event) => {
     event.preventDefault();
@@ -36,8 +33,7 @@ document.getElementById("formPlante").addEventListener("submit", (event) => {
     const imageOk = verifier("erreurImage", regexImage.test(image), "URL invalide");
 
     if (!(nomOk && categorieOk && expositionOk && quantiteOk && prixOk && imageOk)) {
-        return;
-    }
+        return}
     if (idEnModification === null) {
         plants.unshift({
             id: crypto.randomUUID(),
@@ -57,7 +53,6 @@ document.getElementById("formPlante").addEventListener("submit", (event) => {
         plante.quantity = Number(quantite);
         plante.price = Number(prix);
         plante.image = image;
-
         idEnModification = null;
         document.querySelector("#formPlante button[type='submit']").textContent = "Enregistrer";
     }
@@ -79,7 +74,6 @@ function modifierPlante(id) {
     document.querySelector("#formPlante button[type='submit']").textContent = "Mettre à jour";
     document.getElementById("section-formulaire").scrollIntoView();
 }
-
 document.getElementById("listePlantes").addEventListener("click", (event) => {
     const bouton = event.target.closest("button");
     if (!bouton) return;
@@ -87,12 +81,9 @@ document.getElementById("listePlantes").addEventListener("click", (event) => {
     const id = bouton.dataset.id;
 
     if (bouton.dataset.action === "supprimer") {
-        supprimerPlante(id);
-    }
-
+        supprimerPlante(id)}
     if (bouton.dataset.action === "modifier") {
-        modifierPlante(id);
-    }
+        modifierPlante(id)}
 });
 
 function supprimerPlante(id) {
@@ -100,5 +91,5 @@ function supprimerPlante(id) {
     if (!confirmation) return;
 
     plants = plants.filter(plante => plante.id !== id);
-    afficherPlantes(plants);
+    afficherPlantes(plants)
 }
