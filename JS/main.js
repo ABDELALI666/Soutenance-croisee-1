@@ -1,4 +1,5 @@
 let plants = [];
+let idEnModification = null;
 
 async function init() {
     plants = await chargerPlantes();
@@ -37,18 +38,67 @@ document.getElementById("formPlante").addEventListener("submit", (event) => {
     if (!(nomOk && categorieOk && expositionOk && quantiteOk && prixOk && imageOk)) {
         return;
     }
+    if (idEnModification === null) {
+        plants.unshift({
+            id: crypto.randomUUID(),
+            name: nom,
+            scientificName: "",
+            category: categorie,
+            exposition: exposition,
+            quantity: Number(quantite),
+            price: Number(prix),
+            image: image
+        });
+    } else {
+        const plante = plants.find(p => p.id === idEnModification);
+        plante.name = nom;
+        plante.category = categorie;
+        plante.exposition = exposition;
+        plante.quantity = Number(quantite);
+        plante.price = Number(prix);
+        plante.image = image;
 
-    plants.unshift({
-        id: crypto.randomUUID(),
-        name: nom,
-        scientificName: "",
-        category: categorie,
-        exposition: exposition,
-        quantity: Number(quantite),
-        price: Number(prix),
-        image: image
-    });
-
+        idEnModification = null;
+        document.querySelector("#formPlante button[type='submit']").textContent = "Enregistrer";
+    }
     afficherPlantes(plants);
     event.target.reset();
 });
+
+function modifierPlante(id) {
+    const plante = plants.find(p => p.id === id);
+
+    document.getElementById("nom").value = plante.name;
+    document.getElementById("categorieForm").value = plante.category;
+    document.getElementById("exposition").value = plante.exposition;
+    document.getElementById("quantite").value = plante.quantity;
+    document.getElementById("prix").value = plante.price;
+    document.getElementById("image").value = plante.image;
+
+    idEnModification = id;
+    document.querySelector("#formPlante button[type='submit']").textContent = "Mettre à jour";
+    document.getElementById("section-formulaire").scrollIntoView();
+}
+
+document.getElementById("listePlantes").addEventListener("click", (event) => {
+    const bouton = event.target.closest("button");
+    if (!bouton) return;
+
+    const id = bouton.dataset.id;
+
+    if (bouton.dataset.action === "supprimer") {
+        supprimerPlante(id);
+    }
+
+    if (bouton.dataset.action === "modifier") {
+        modifierPlante(id);
+    }
+});
+
+function supprimerPlante(id) {
+    const confirmation = confirm("Voulez-vous vraiment supprimer cette plante ?");
+    if (!confirmation) return;
+
+    plants = plants.filter(plante => plante.id !== id);
+    afficherPlantes(plants);
+}

@@ -1,41 +1,20 @@
 function afficherPlantes(liste) {
     const conteneur = document.getElementById("listePlantes");
-
     const cartes = liste.map(plante => {
-        const badge = plante.quantity <= 5
-            ? '<span class="rounded bg-red-600 px-2 py-1 text-xs text-white">Stock critique</span>'
-            : "";
-
-        return `
-            <article class="rounded-lg border border-gray-400 p-2 shadow transition hover:scale-105 bg-gray-100">
-
+    const badge = plante.quantity <= 5 ? '<span class="rounded-xl bg-gray-800 px-2 py-1 text-xs text-white">Stock critique</span>' : "";
+    return `<article class="rounded-lg border border-gray-400 p-2 shadow transition hover:scale-105 bg-gray-100">
                 <div class="relative">
                     <img src="${plante.image}" alt="${plante.name}" class="h-40 w-full rounded-lg object-cover">
-                    <span class="absolute right-1 top-1 rounded-xl bg-sky-300 px-3 py-1 text-xs">
-                        ${plante.category}
-                    </span>
+                    <span class="absolute right-1 top-1 rounded-xl bg-gray-200 px-2 py-1 text-xs">${plante.category}</span>
                 </div>
-
                 <div class="mt-2 flex items-center justify-between">
-                    <h3 class="font-bold">${plante.name}</h3>
-                    ${badge}
+                 <h3 class="font-bold">${plante.name}</h3>${badge}
                 </div>
-
                 <p>${plante.price} DH | Stock : ${plante.quantity}</p>
-
                 <div class="mt-3 flex gap-2">
-    <button data-action="modifier" data-id="${plante.id}"
-        class="flex-1 rounded bg-green-800 px-3 py-1 text-sm text-white hover:bg-green-400 hover:text-black">
-        Modifier
-    </button>
-    <button data-action="supprimer" data-id="${plante.id}"
-        class="flex-1 rounded bg-red-700 px-3 py-1 text-sm text-white hover:bg-red-500 hover:text-black">
-        Supprimer
-    </button>
-</div>
-            </article>
-        `;
-    });
-
+                <button data-action="modifier" data-id="${plante.id}" class="flex-1 rounded bg-green-800 px-3 py-1 text-sm text-white hover:bg-green-400 hover:text-black">Modifier</button>
+                <button data-action="supprimer"data-id="${plante.id}" class="flex-1 rounded bg-red-700 px-3 py-1 text-sm text-white hover:bg-red-500 hover:text-black">Supprimer</button>
+                </div>
+            </article>` });
     conteneur.innerHTML = cartes.join("");
 }
