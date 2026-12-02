@@ -18,3 +18,14 @@ function afficherPlantes(liste) {
             </article>` });
     conteneur.innerHTML = cartes.join("");
 }
+function afficherKPIs(liste) {
+    const enStock = liste.filter(p => p.quantity > 0);
+
+    const totalQuantite = liste.reduce((somme, p) => somme + p.quantity, 0);
+
+    const valeurTotale = liste.reduce((somme, p) => somme + p.quantity * p.price, 0);
+
+    document.getElementById("totalPlantes").textContent = enStock.length;
+    document.getElementById("totalQuantite").textContent = totalQuantite;
+    document.getElementById("valeurTotale").textContent = valeurTotale.toFixed(2) + " DH";
+}

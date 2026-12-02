@@ -1,23 +1,21 @@
 let plants = [];
 let idEnModification = null;
-
-async function init(){
-    plants = await chargerPlantes()
-    afficherPlantes(plants)}
-init();
+async function init() {
+    plants = await chargerPlantes();
+    afficherPlantes(plants)
+    afficherKPIs(plants)
+}init()
+const boutonForm = document.querySelector("#formPlante button[type='submit']")
 
 const regexNom = /^.{2,50}$/;
 const regexQuantite = /^\d+$/;
 const regexPrix = /^\d+(\.\d{1,2})?$/;
 const regexImage = /^(https?:\/\/\S+)?$/;
-
-function verifier(erreurId, estValide, message){
+function verifier(erreurId, estValide, message) {
     document.getElementById(erreurId).textContent = estValide ? "" : message;
-    return estValide }
-
-document.getElementById("formPlante").addEventListener("submit", (event) => {
-    event.preventDefault();
-
+    return estValide;
+}
+document.getElementById("formPlante").addEventListener("submit", (event) => {event.preventDefault();
     const nom = document.getElementById("nom").value.trim();
     const categorie = document.getElementById("categorieForm").value;
     const exposition = document.getElementById("exposition").value;
@@ -31,9 +29,7 @@ document.getElementById("formPlante").addEventListener("submit", (event) => {
     const quantiteOk = verifier("erreurQuantite", regexQuantite.test(quantite), "Quantité : nombre entier positif");
     const prixOk = verifier("erreurPrix", regexPrix.test(prix), "Prix : nombre positif");
     const imageOk = verifier("erreurImage", regexImage.test(image), "URL invalide");
-
-    if (!(nomOk && categorieOk && expositionOk && quantiteOk && prixOk && imageOk)) {
-        return}
+    if (!(nomOk && categorieOk && expositionOk && quantiteOk && prixOk && imageOk)) return
     if (idEnModification === null) {
         plants.unshift({
             id: crypto.randomUUID(),
@@ -43,8 +39,7 @@ document.getElementById("formPlante").addEventListener("submit", (event) => {
             exposition: exposition,
             quantity: Number(quantite),
             price: Number(prix),
-            image: image
-        });
+            image: image})
     } else {
         const plante = plants.find(p => p.id === idEnModification);
         plante.name = nom;
@@ -54,42 +49,31 @@ document.getElementById("formPlante").addEventListener("submit", (event) => {
         plante.price = Number(prix);
         plante.image = image;
         idEnModification = null;
-        document.querySelector("#formPlante button[type='submit']").textContent = "Enregistrer";
-    }
+        boutonForm.textContent = "Enregistrer";}
     afficherPlantes(plants);
-    event.target.reset();
-});
-
-function modifierPlante(id) {
-    const plante = plants.find(p => p.id === id);
-
+    event.target.reset()}
+)
+function modifierPlante(id){const plante = plants.find(p => p.id === id)
     document.getElementById("nom").value = plante.name;
     document.getElementById("categorieForm").value = plante.category;
     document.getElementById("exposition").value = plante.exposition;
     document.getElementById("quantite").value = plante.quantity;
     document.getElementById("prix").value = plante.price;
     document.getElementById("image").value = plante.image;
-
     idEnModification = id;
-    document.querySelector("#formPlante button[type='submit']").textContent = "Mettre à jour";
+    boutonForm.textContent = "Mettre à jour";
     document.getElementById("section-formulaire").scrollIntoView();
+}
+function supprimerPlante(id) {
+    if (!confirm("Voulez-vous vraiment supprimer cette plante ?")) return;
+    plants = plants.filter(p => p.id !== id);
+    afficherPlantes(plants);
 }
 document.getElementById("listePlantes").addEventListener("click", (event) => {
     const bouton = event.target.closest("button");
     if (!bouton) return;
-
     const id = bouton.dataset.id;
-
-    if (bouton.dataset.action === "supprimer") {
-        supprimerPlante(id)}
-    if (bouton.dataset.action === "modifier") {
-        modifierPlante(id)}
-});
-
-function supprimerPlante(id) {
-    const confirmation = confirm("Voulez-vous vraiment supprimer cette plante ?");
-    if (!confirmation) return;
-
-    plants = plants.filter(plante => plante.id !== id);
-    afficherPlantes(plants)
-}
+    if (bouton.dataset.action === "supprimer") supprimerPlante(id);
+    if (bouton.dataset.action === "modifier") modifierPlante(id);}
+)
+mettreAJourAffichage();
