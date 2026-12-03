@@ -32,21 +32,14 @@ function conseilMeteo(temperature, pluie) {
     if (temperature >= 32) return "Forte chaleur : surveiller l'hydratation";
     return "Conditions normales : arrosage habituel";
 }
-
 function afficherMeteo(meteo) {
     document.getElementById("meteo").innerHTML = `
         <p class="font-semibold">${meteo.ville}</p>
         <p>Température : ${meteo.temperature} °C</p>
         <p>Vent : ${meteo.vent} km/h</p>
         <p>Précipitations : ${meteo.pluie} mm</p>
-        <p class="mt-2 rounded bg-green-100 p-2">${conseilMeteo(meteo.temperature, meteo.pluie)}</p>
-    `;
+        <p class="mt-2 rounded bg-green-100 p-2">${conseilMeteo(meteo.temperature, meteo.pluie)}</p>`
 }
-
-function afficherChargementMeteo() {
-    document.getElementById("meteo").innerHTML = '<p class="text-gray-500">Chargement...</p>';
-}
-
 function afficherErreurMeteo(message) {
     document.getElementById("meteo").innerHTML = `<p class="rounded bg-red-100 p-2 text-red-700">${message}</p>`;
 }

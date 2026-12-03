@@ -77,18 +77,11 @@ document.getElementById("listePlantes").addEventListener("click", (event) => {
 )
 document.getElementById("chercherMeteo").addEventListener("click", async () => {
     const ville = document.getElementById("ville").value.trim();
-
-    if (ville === "") {
+    if(ville === "") {
         afficherErreurMeteo("Veuillez saisir une ville");
         return;
-    }
-
-    afficherChargementMeteo();
-
-    try {
-        const meteo = await chargerMeteo(ville);
+    }try{const meteo = await chargerMeteo(ville)
         afficherMeteo(meteo);
-    } catch (error) {
-        afficherErreurMeteo(error.message);
-    }
-});
+    }catch(error){
+        afficherErreurMeteo(error.message);}}
+)
