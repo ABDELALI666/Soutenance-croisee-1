@@ -32,6 +32,9 @@ function conseilMeteo(temperature, pluie) {
     if (temperature >= 32) return "Forte chaleur : surveiller l'hydratation";
     return "Conditions normales : arrosage habituel";
 }
+function afficherChargementMeteo() {
+    document.getElementById("meteo").innerHTML = '<p class="text-gray-500">Chargement...</p>';
+}
 function afficherMeteo(meteo) {
     document.getElementById("meteo").innerHTML = `
         <p class="font-semibold">${meteo.ville}</p>

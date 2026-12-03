@@ -79,8 +79,9 @@ document.getElementById("chercherMeteo").addEventListener("click", async () => {
     const ville = document.getElementById("ville").value.trim();
     if(ville === "") {
         afficherErreurMeteo("Veuillez saisir une ville");
-        return;
-    }try{const meteo = await chargerMeteo(ville)
+        return}
+    afficherChargementMeteo()
+    try{const meteo = await chargerMeteo(ville)
         afficherMeteo(meteo);
     }catch(error){
         afficherErreurMeteo(error.message);}}
