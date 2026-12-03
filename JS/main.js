@@ -2,11 +2,10 @@ let plants = [];
 let idEnModification = null;
 async function init() {
     plants = await chargerPlantes();
-    afficherPlantes(plants)
+    afficherPlantes(plants);
     afficherKPIs(plants)
 }init()
 const boutonForm = document.querySelector("#formPlante button[type='submit']")
-
 const regexNom = /^.{2,50}$/;
 const regexQuantite = /^\d+$/;
 const regexPrix = /^\d+(\.\d{1,2})?$/;
@@ -76,4 +75,20 @@ document.getElementById("listePlantes").addEventListener("click", (event) => {
     if (bouton.dataset.action === "supprimer") supprimerPlante(id);
     if (bouton.dataset.action === "modifier") modifierPlante(id);}
 )
-mettreAJourAffichage();
+document.getElementById("chercherMeteo").addEventListener("click", async () => {
+    const ville = document.getElementById("ville").value.trim();
+
+    if (ville === "") {
+        afficherErreurMeteo("Veuillez saisir une ville");
+        return;
+    }
+
+    afficherChargementMeteo();
+
+    try {
+        const meteo = await chargerMeteo(ville);
+        afficherMeteo(meteo);
+    } catch (error) {
+        afficherErreurMeteo(error.message);
+    }
+});
