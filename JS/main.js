@@ -89,14 +89,13 @@ document.getElementById("chercherMeteo").addEventListener("click", async () => {
     }catch(error){
         afficherErreurMeteo(error.message);}}
 )
-
 function obtenirListeAffichee() {
     const texte = document.getElementById("recherche").value.trim().toLowerCase();
     const categorie = document.getElementById("categorie").value;
     const tri = document.getElementById("tri").value;
 
     const resultat = plants.filter(p => {
-        const texteOk = p.name.toLowerCase().includes(texte) || p.scientificName.toLowerCase().includes(texte);
+        const texteOk = p.name.toLowerCase().includes(texte)//|| p.scientificName.toLowerCase().includes(texte);
         const categorieOk = categorie === "" || p.category === categorie;
         return texteOk && categorieOk;
     });
