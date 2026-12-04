@@ -92,7 +92,7 @@
 <!--/////////////////////////////////////////////////////////////////////////////////////////-->
 <section id="section-formulaire" class="scroll-mt-20 rounded-lg bg-white p-5">
     <h2 class="mb-4 text-xl font-semibold text-green-700">Ajouter une plante</h2>
-    <form id="formPlante" novalidate class="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <form id="formPlante" novalidate class="grid grid-cols-1 gap-4 md:grid-cols-3">
         <div class="flex flex-col">
             <label for="nom" class="text-sm text-gray-500">Nom</label>
             <input type="text" id="nom" name="nom" aria-describedby="erreurNom" class="rounded border border-gray-400 p-2">
@@ -135,8 +135,8 @@
             <input type="text" id="image" name="image" aria-describedby="erreurImage" class="rounded border border-gray-400 p-2">
             <p id="erreurImage" class="min-h-5 text-sm text-red-600"></p>
         </div>
-        <div class="md:col-span-2">
-            <button type="submit"class="rounded-xl bg-green-700 px-4 py-2 text-white hover:bg-neutral-900">Enregistrer</button>
+        <div class="md:col-span-3">
+            <button type="submit" class="rounded-xl bg-green-700 px-4 py-2 text-white hover:bg-neutral-900">Enregistrer</button>
         </div>
     </form>
 </section>
