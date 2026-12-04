@@ -52,7 +52,8 @@ document.getElementById("formPlante").addEventListener("submit", (event) => {eve
         plante.image = image;
         idEnModification = null;
         boutonForm.textContent = "Enregistrer";}
-    afficherPlantes(plants);
+    ///////////////////////
+    mettreAJourAffichage();
     event.target.reset()}
 )
 function modifierPlante(id){const plante = plants.find(p => p.id === id)
@@ -69,7 +70,8 @@ function modifierPlante(id){const plante = plants.find(p => p.id === id)
 function supprimerPlante(id) {
     if (!confirm("Voulez-vous vraiment supprimer cette plante ?")) return;
     plants = plants.filter(p => p.id !== id);
-    afficherPlantes(plants);
+    ///////////////////////
+    mettreAJourAffichage();
 }
 document.getElementById("listePlantes").addEventListener("click", (event) => {
     const bouton = event.target.closest("button");
