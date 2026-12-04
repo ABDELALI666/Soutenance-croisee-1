@@ -24,69 +24,72 @@
     </nav>
     </header>
     <main class="mx-auto max-w-7xl space-y-5 p-5">
-<!--//////////////////////////////////////////////////////////////////////////////////////////!-->
-        <section id="section-kpis" class="scroll-mt-20 rounded-lg bg-white p-5">
-            <h2 class="mb-4 text-xl font-semibold text-green-700">Tableau de bord</h2>
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-                <div class="rounded border-l-4 border-green-600 bg-gray-100 p-4">
-                    <p class="text-gray-500">Nombre de plantes</p>
-                    <span id="totalPlantes" class="text-3xl font-bold">0</span>
-                </div>
-                <div class="rounded border-l-4 border-green-600 bg-gray-100 p-4">
-                    <p class="text-gray-500">Quantité totale</p>
-                    <span id="totalQuantite" class="text-3xl font-bold">0</span>
-                </div>
-                <div class="rounded border-l-4 border-green-600 bg-gray-100 p-4">
-                    <p class="text-gray-500">Valeur totale</p>
-                    <span id="valeurTotale" class="text-3xl font-bold">0 DH</span>
-                </div>
+<!-- ////////////////////////////////////////////////////////////////////////////////////////// -->
+    <section id="section-kpis" class="scroll-mt-20 rounded-lg bg-white p-5">
+        <h2 class="mb-4 text-xl font-semibold text-green-700">Tableau de bord</h2>
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div class="rounded border-l-4 border-green-600 bg-gray-100 p-4">
+                <p class="text-gray-500">Nombre de plantes</p>
+                <span id="totalPlantes" class="text-3xl font-bold">0</span>
             </div>
-        </section>
-<!--///////////////////////////////////////////////////////////////////////////////////////////-->
-        <section id="section-meteo" class="scroll-mt-20 rounded-lg bg-white p-5">
-            <h2 class="mb-4 text-xl font-semibold text-green-700">Météo</h2>
-            <div class="flex flex-col gap-3 md:flex-row md:items-end">
-                <div class="flex flex-col">
-                    <label for="ville" class="text-sm text-gray-500">Ville</label>
-                    <input type="text" id="ville" placeholder="Entrez une ville" class="rounded border border-gray-400 p-2">
-                </div>
-                <button id="chercherMeteo" class="rounded-xl bg-green-700 px-4 py-2 text-white hover:bg-neutral-900">Voir la météo</button>
+            <div class="rounded border-l-4 border-green-600 bg-gray-100 p-4">
+                <p class="text-gray-500">Quantité totale</p>
+                <span id="totalQuantite" class="text-3xl font-bold">0</span>
             </div>
-            <div id="meteo" aria-live="polite" class="mt-4"></div>
-        </section>
-<!--//////////////////////////////////////////////////////////////////////////////////////////-->
-    <section id="section-inventaire" class="scroll-mt-20 rounded-lg bg-white p-6">
-            <h2 class="mb-4 text-xl font-semibold text-green-700">Inventaire des plantes</h2>
-            <div class="mb-4 flex flex-col gap-5 md:flex-row">
-                <div class="flex flex-col">
-                    <label for="recherche" class="text-sm text-gray-500">Rechercher une plante</label>
-                    <input type="text" id="recherche" placeholder="Ex : Menthe" class="rounded border border-gray-400 p-2">
-                </div>
-                <div class="flex flex-col">
-                    <label for="categorie" class="text-sm text-gray-500">Catégorie</label>
-                    <select id="categorie" class="rounded border border-gray-400 p-2">
-                        <option value="">Toutes les catégories</option>
-                        <option value="Aromatique">Aromatique</option>
-                        <option value="Plante d'intérieur">Plante d'intérieur</option>
-                        <option value="Arbre fruitier">Arbre fruitier</option>
-                        <option value="Succulente">Succulente</option>
-                        <option value="Plante ornementale">Plante ornementale</option>
-                    </select>
-                </div>
-                <div class="flex flex-col">
-                    <label for="tri" class="text-sm text-gray-500">Trier par</label>
-                    <select id="tri" class="rounded border border-gray-400 p-2">
-                        <option value="">Trier par</option>
-                        <option value="nom">Nom</option>
-                        <option value="prix">Prix</option>
-                        <option value="quantite">Quantité</option>
-                    </select>
-                </div>
+            <div class="rounded border-l-4 border-green-600 bg-gray-100 p-4">
+                <p class="text-gray-500">Valeur totale</p>
+                <span id="valeurTotale" class="text-3xl font-bold">0 DH</span>
             </div>
-            <div id="listePlantes" aria-live="polite"
-                class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
-        </section>
-<!--///////////////////////////////////////////////////////////////////////////////////////////-->
+        </div>
+    </section>
+<!-- ////////////////////////////////////////////////////////////////////////////////////////// -->
+<section id="section-meteo" class="scroll-mt-20 rounded-lg bg-white p-5">
+    <h2 class="mb-4 text-xl font-semibold text-green-700">Météo</h2>
+    <div class="flex flex-col gap-3 md:flex-row md:items-end">
+        <div class="flex flex-col">
+            <label for="ville" class="text-sm text-gray-500">Ville</label>
+            <input type="text" id="ville" placeholder="Entrez une ville" class="rounded border border-gray-400 p-2">
+        </div>
+            <button id="chercherMeteo" class="rounded-xl bg-green-700 px-4 py-2 text-white hover:bg-neutral-900">Voir la météo</button>
+    </div>
+    <div id="meteo" aria-live="polite" class="mt-4"></div>
+</section>
+<!-- ////////////////////////////////////////////////////////////////////////////////////////// -->
+<section id="section-inventaire" class="scroll-mt-20 rounded-lg bg-white p-6">
+    <h2 class="mb-4 text-xl font-semibold text-green-700">Inventaire des plantes</h2>
+    <div class="mb-4 flex flex-col gap-5 md:flex-row">
+        <div class="flex flex-col">
+            <label for="recherche" class="text-sm text-gray-500">Rechercher une plante</label>
+            <input type="text" id="recherche" placeholder="Ex : Menthe" class="rounded border border-gray-400 p-2">
+        </div>
+        <div class="flex flex-col">
+            <label for="categorie" class="text-sm text-gray-500">Catégorie</label>
+            <select id="categorie" class="rounded border border-gray-400 p-2">
+                <option value="">Toutes les catégories</option>
+                <option value="Aromatique">Aromatique</option>
+                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                <option value="Arbre fruitier">Arbre fruitier</option>
+                <option value="Succulente">Succulente</option>
+                <option value="Plante ornementale">Plante ornementale</option>
+            </select>
+    </div>
+    <div class="flex flex-col">
+        <label for="tri" class="text-sm text-gray-500">Trier par</label>
+        <select id="tri" class="rounded border border-gray-400 p-2">
+            <option value="">Trier par</option>
+            <option value="nom-asc">Nom ▲</option>
+            <option value="nom-desc">Nom ▼</option>
+            <option value="prix-asc">Prix ▲</option>
+            <option value="prix-desc">Prix ▼</option>
+            <option value="quantite-asc">Quantité ▲</option>
+            <option value="quantite-desc">Quantité ▼</option>
+        </select>
+    </div>
+    </div>
+        <div id="listePlantes" aria-live="polite"class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        </div>
+</section>
+<!--/////////////////////////////////////////////////////////////////////////////////////////-->
 <section id="section-formulaire" class="scroll-mt-20 rounded-lg bg-white p-5">
     <h2 class="mb-4 text-xl font-semibold text-green-700">Ajouter une plante</h2>
     <form id="formPlante" novalidate class="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -111,7 +114,7 @@
             <label for="exposition" class="text-sm text-gray-500">Exposition</label>
             <select id="exposition" name="exposition" aria-describedby="erreurExposition" class="rounded border border-gray-400 p-2">
                 <option value="">Choisir</option>
-                <option value="Soleil">Plein soleil</option>
+                <option value="Soleil">Soleil</option>
                 <option value="Mi-ombre">Mi-ombre</option>
                 <option value="Ombre">Ombre</option>
             </select>

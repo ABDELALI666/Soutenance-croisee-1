@@ -1,9 +1,12 @@
 let plants = [];
 let idEnModification = null;
+function mettreAJourAffichage() {
+    afficherPlantes(obtenirListeAffichee());
+    afficherKPIs(plants);
+}
 async function init() {
     plants = await chargerPlantes();
-    afficherPlantes(plants);
-    afficherKPIs(plants)
+    mettreAJourAffichage()
 }init()
 const boutonForm = document.querySelector("#formPlante button[type='submit']")
 const regexNom = /^.{2,50}$/;
@@ -80,9 +83,31 @@ document.getElementById("chercherMeteo").addEventListener("click", async () => {
     if(ville === "") {
         afficherErreurMeteo("Veuillez saisir une ville");
         return}
-    afficherChargementMeteo()
+//afficherChargementMeteo()
     try{const meteo = await chargerMeteo(ville)
         afficherMeteo(meteo);
     }catch(error){
         afficherErreurMeteo(error.message);}}
 )
+
+function obtenirListeAffichee() {
+    const texte = document.getElementById("recherche").value.trim().toLowerCase();
+    const categorie = document.getElementById("categorie").value;
+    const tri = document.getElementById("tri").value;
+
+    const resultat = plants.filter(p => {
+        const texteOk = p.name.toLowerCase().includes(texte) || p.scientificName.toLowerCase().includes(texte);
+        const categorieOk = categorie === "" || p.category === categorie;
+        return texteOk && categorieOk;
+    });
+    if (tri === "nom-asc") resultat.sort((a, b) => a.name.localeCompare(b.name));
+    if (tri === "nom-desc") resultat.sort((a, b) => b.name.localeCompare(a.name));
+    if (tri === "prix-asc") resultat.sort((a, b) => a.price - b.price);
+    if (tri === "prix-desc") resultat.sort((a, b) => b.price - a.price);
+    if (tri === "quantite-asc") resultat.sort((a, b) => a.quantity - b.quantity);
+    if (tri === "quantite-desc") resultat.sort((a, b) => b.quantity - a.quantity);
+    return resultat;
+}
+document.getElementById("recherche").addEventListener("input", mettreAJourAffichage);
+document.getElementById("categorie").addEventListener("change", mettreAJourAffichage);
+document.getElementById("tri").addEventListener("change", mettreAJourAffichage);
