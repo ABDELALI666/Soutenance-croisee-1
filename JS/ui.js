@@ -36,48 +36,31 @@ function afficherKPIs(liste) {
 //}
 function afficherMeteo(meteo) {
     document.getElementById("meteo").innerHTML = `
-        <p class="mb-3 text-lg font-bold text-neutral-800">${meteo.ville}</p>
-        
+        <p class="mb-3 text-lg font-bold text-center">${meteo.ville}, Météo actuelle :</p>
         <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <!-- Carte Température -->
-            <div class="flex items-center gap-4 rounded-lg border border-gray-200 bg-gray-100 p-4 shadow-sm">
-                <div class="rounded-full bg-orange-100 p-3 text-orange-600">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-10 w-10">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
-                    </svg>
+            <div class="flex items-center gap-4 rounded-lg bg-gray-100 p-4">
+                <div class="rounded-full bg-orange-100 p-3 text-orange-600"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-10 w-10"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /></svg>
                 </div>
-                <span class="text-2xl font-bold text-neutral-900">${meteo.temperature} °C</span>
+                <span class="text-2xl font-bold">${meteo.temperature} °C</span>
             </div>
-
-            <!-- Carte Vent -->
-            <div class="flex items-center gap-4 rounded-lg border border-gray-200 bg-gray-100 p-4 shadow-sm">
-                <div class="rounded-full bg-teal-100 p-3 text-teal-600">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-10 w-10">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9h10.5a2.25 2.25 0 1 0-2.12-3M3.75 12h13.5a2.25 2.25 0 1 1-2.12 3M3.75 15h6.75a2.25 2.25 0 1 1-2.12 3" />
-                    </svg>
+            <div class="flex items-center gap-4 rounded-lg bg-gray-100 p-4">
+                <div class="rounded-full bg-teal-100 p-3 text-teal-600"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-10 w-10"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9h10.5a2.25 2.25 0 1 0-2.12-3M3.75 12h13.5a2.25 2.25 0 1 1-2.12 3M3.75 15h6.75a2.25 2.25 0 1 1-2.12 3" /></svg>
                 </div>
-                <span class="text-2xl font-bold text-neutral-900">${meteo.vent} km/h</span>
+                <span class="text-2xl font-bold">${meteo.vent} km/h</span>
             </div>
-
-            <!-- Carte Précipitations -->
-            <div class="flex items-center gap-4 rounded-lg border border-gray-200 bg-gray-100 p-4 shadow-sm">
-                <div class="rounded-full bg-blue-100 p-3 text-blue-600">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-10 w-10">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 0 0 4.5 4.5H18a3.75 3.75 0 0 0 1.332-7.257 3 3 0 0 0-3.758-3.848 5.25 5.25 0 0 0-10.233 2.33A4.502 4.502 0 0 0 2.25 15Zm6.75 4.5v2.25m3-2.25v2.25m3-2.25v2.25" />
-                    </svg>
+            <div class="flex items-center gap-4 rounded-lg bg-gray-100 p-4">
+                <div class="rounded-full bg-blue-100 p-3 text-blue-600"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-10 w-10"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 0 0 4.5 4.5H18a3.75 3.75 0 0 0 1.332-7.257 3 3 0 0 0-3.758-3.848 5.25 5.25 0 0 0-10.233 2.33A4.502 4.502 0 0 0 2.25 15Zm6.75 4.5v2.25m3-2.25v2.25m3-2.25v2.25" /></svg>
                 </div>
-                <span class="text-2xl font-bold text-neutral-900">${meteo.pluie} mm</span>
+                <span class="text-2xl font-bold">${meteo.pluie} mm</span>
             </div>
         </div>
-
-        <p class="mt-4 rounded bg-green-100 p-3 font-medium text-green-900">${conseilMeteo(meteo.temperature, meteo.pluie)}</p>
-    `;
+        <p class="mt-4 rounded bg-green-100 p-2">${conseilMeteo(meteo.temperature, meteo.pluie)}</p>`;
 }
 function afficherErreurMeteo(message) {
     document.getElementById("meteo").innerHTML = `<p class="rounded bg-red-100 p-2 text-red-700">${message}</p>`;
 }
 function conseilMeteo(temperature, pluie) {
-    if (pluie > 0) return "Risque de pluie : réduire l'arrosage extérieur";
-    if (temperature >= 32) return "Forte chaleur : surveiller l'hydratation";
-    return "Conditions normales : arrosage habituel";
+    if (pluie > 0) return "Risque de pluie : réduire l'arrosage extérieur.";
+    if (temperature >= 32) return "Forte chaleur : surveiller l'hydratation.";
+    return "Conditions normales : arrosage habituel.";
 }
